@@ -1,0 +1,32 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PacMan.MainPage">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <Label x:Name="ScoreLabel"
+               Text="ОЧКИ: 0"
+               FontSize="20" TextColor="White"
+               HorizontalOptions="Center" Padding="10" />
+
+        <GraphicsView x:Name="Board" Grid.Row="1">
+            <GraphicsView.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnTap" />
+            </GraphicsView.GestureRecognizers>
+        </GraphicsView>
+
+        <Label x:Name="MessageLabel"
+               Grid.Row="1"
+               Text=""
+               FontSize="26" TextColor="Yellow"
+               HorizontalOptions="Center" VerticalOptions="Center" />
+
+        <HorizontalStackLayout Grid.Row="2" HorizontalOptions="Center" Padding="8" Spacing="12">
+            <Button Text="◀" Clicked="OnLeft"  FontSize="24" BackgroundColor="#222" />
+            <Button Text="▲" Clicked="OnUp"    FontSize="24" BackgroundColor="#222" />
+            <Button Text="▼" Clicked="OnDown"  FontSize="24" BackgroundColor="#222" />
+            <Button Text="▶" Clicked="OnRight" FontSize="24" BackgroundColor="#222" />
+        </HorizontalStackLayout>
+
+    </Grid>
+</ContentPage>
